@@ -1,0 +1,6 @@
+{
+  "actual_smtp_acceptance": true,
+  "outbox_status": "aceptado",
+  "transient_failure_retry": true,
+  "idempotency": true
+}

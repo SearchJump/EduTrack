@@ -1,0 +1,168 @@
+{
+  "start": {
+    "title": "¿Cómo empiezo?",
+    "keywords": "hola empezar inicio ayuda funciona usar demo probar",
+    "text": "¡Hola! Soy Lumi, tu guía de EduTrack. Elegí un perfil de prueba y explorá sus pantallas: estudiante, familia, docente, preceptoría, dirección, orientación o administración. Todos los datos de la demo son simulados. Podés probar cambios y volver al escenario inicial con Reiniciar demo. Para trabajar con originales privados, usá el acceso del equipo con tu cuenta.",
+    "group": "demo"
+  },
+  "roles": {
+    "title": "¿Qué puedo hacer con cada perfil?",
+    "keywords": "perfil rol alumno estudiante tutor familia docente preceptor directivo orientacion admin cuenta",
+    "text": "Estudiante: consultar notas y entregas, pedir correcciones y evaluar la experiencia de clase. Familia: consultar sus estudiantes vinculados. Docente: gestionar evaluaciones, notas y trabajos. Preceptoría: tomar asistencia y proponer apoyos. Dirección: revisar solicitudes, publicar avisos y gestionar permisos. Orientación: acompañar los casos asignados. Administración: crear cuentas de prueba. Cambiar de perfil en la demo no da acceso a datos reales.",
+    "group": "demo"
+  },
+  "attendance": {
+    "title": "Tomar asistencia",
+    "keywords": "asistencia presente tarde ausente faltas porcentaje",
+    "text": "Entrá como preceptoría, abrí Tomar asistencia y elegí un curso. Marcá presente, ausente, tarde o justificado y guardá la lista completa. El informe se actualiza con lo guardado. Una fecha sin carga no se cuenta como ausencia. En el escenario inicial, las tardanzas cuentan como presencia y los justificados se excluyen del cálculo. El reloj de la demo está fijado para poder repetir las pruebas.",
+    "group": "demo"
+  },
+  "grades": {
+    "title": "Notas, entregas y correcciones",
+    "keywords": "nota notas calificacion evaluar evaluacion trabajo tp entrega corregir correccion error",
+    "text": "Como docente, abrí Mis cursos para crear una evaluación o un TP; después entrá al perfil de un estudiante para registrar una nota, una observación o una entrega. Si una nota requiere revisión, enviá una solicitud de corrección. Dirección puede aprobarla o rechazarla con un motivo. El historial conserva el cambio anterior. En la demo todo esto modifica únicamente datos simulados de tu navegador.",
+    "group": "demo"
+  },
+  "reports": {
+    "title": "Entender y exportar informes",
+    "keywords": "informe reporte promedio csv pdf exportar alerta riesgo indicador",
+    "text": "Filtrá por curso y fechas antes de exportar CSV o usar Imprimir / PDF. Los porcentajes salen de los registros cargados. Las alertas de la demo son reglas ilustrativas sobre notas, asistencia y entregas: ayudan a ensayar una revisión, no son diagnósticos ni predicciones. Los datos y archivos exportados de la demo están identificados como simulados.",
+    "group": "demo"
+  },
+  "support": {
+    "title": "Acompañamiento y comunicaciones",
+    "keywords": "apoyo intervencion seguimiento mensaje correo telefono comunicacion aviso",
+    "text": "Proponer acción registra un apoyo con responsable y motivo. Después podés aprobarlo, programarlo y completar su seguimiento. Comunicaciones permite ensayar una bandeja interna con personas ficticias; no se envían correos ni mensajes a teléfonos. Dirección también puede crear avisos de prueba. Cada cambio queda en el historial de esta demo.",
+    "group": "demo"
+  },
+  "feedback": {
+    "title": "Opiniones y recursos",
+    "keywords": "opinion opiniones desempeno feedback recurso pedagogico privacidad moderacion territorio",
+    "text": "Como estudiante, Evaluar docentes permite enviar una opinión por período. Los resultados de grupos pequeños se reservan; dirección revisa los comentarios antes de mostrarlos. Docentes pueden consultar recursos pedagógicos y responder a su curso. Territorio usa zonas inventadas y grupos agregados, sin domicilios reales. Estas pantallas sirven para probar el recorrido con información simulada.",
+    "group": "demo"
+  },
+  "documents": {
+    "title": "Probar una planilla",
+    "keywords": "documento imagen original transcribir planilla archivo subir groq ia clave",
+    "text": "Abrí Planillas de ejemplo. Como docente, preceptoría o dirección, podés transcribir con IA la imagen simulada incluida, o cargar el ejemplo manual. Compará los dos legajos y las notas con la imagen, marcá cada fila como revisada y aprobá la planilla. Las notas aparecerán en los perfiles ficticios de esta demo. Para trabajar con tus originales, usá el acceso privado del equipo: allí cada dato también necesita revisión humana. Los blancos o ilegibles no se rellenan con notas inventadas.",
+    "group": "demo"
+  },
+  "privacy": {
+    "title": "¿Dónde se guardan mis pruebas?",
+    "keywords": "simulado simulados ficticio datos guardar reset reiniciar privacidad real seguro",
+    "text": "La demo guarda los cambios en este navegador. No se comparten entre dispositivos ni con otras personas, y Reiniciar demo recupera los ejemplos iniciales. Usá nombres y situaciones ficticios. El acceso del equipo tiene su propia base privada y cuentas individuales. Lumi no lee las planillas ni las notas privadas; su opción de IA solo recibe el tema de ayuda seleccionado, nunca lo que escribiste en la búsqueda.",
+    "group": "demo"
+  },
+  "creator": {
+    "group": "team",
+    "title": "Las personas detrás de EduTrack",
+    "keywords": "equipo integrantes creador autor crearon creadores alumnos autores alison cardozo daniel medina rocio monteros iara joan toledo amy zapata",
+    "text": "EduTrack nació de las ideas de Alison Cardozo, Daniel Medina, Rocío Monteros, Iara Toledo, Joan Toledo y Amy Zapata, estudiantes del Colegio Nacional Bartolomé Mitre. Rocío propuso la idea principal y coordina el grupo; Iara organizó esquemas y acompaña la coordinación; Daniel aportó ideas y colaboró en la web. Nicolás Medina, exalumno, acompaña con diseño de IA, seguridad, comportamiento de IA, diseño web e implementación. Conocé las presentaciones y los aportes de todos en la página del equipo.",
+    "sources": [
+      {
+        "label": "Conocé al equipo y leé sus historias",
+        "url": "team"
+      }
+    ]
+  },
+  "implementation": {
+    "group": "team",
+    "title": "Diseño e implementación",
+    "keywords": "nicolas implementacion implementador diseñador diseno seguridad comportamiento linkedin contacto correo",
+    "text": "Nicolás Medina se presenta como ingeniero de Seguridad en la Nube e Inteligencia Artificial y exalumno del Colegio Nacional Bartolomé Mitre. En EduTrack acompaña las ideas de los estudiantes con diseño de IA, diseño y revisión de seguridad, diseño del comportamiento de IA, diseño web e implementación. Podés leer su carta al equipo y contactarlo en LinkedIn o en nikcyberintel@gmail.com. La propuesta es compartida; el colegio no ha sido presentado como certificador ni como adoptante oficial del sistema.",
+    "sources": [
+      {
+        "label": "Una carta para el equipo",
+        "url": "team"
+      },
+      {
+        "label": "LinkedIn de Nicolás Medina",
+        "url": "https://www.linkedin.com/in/nmedina777/"
+      }
+    ]
+  },
+  "lumi": {
+    "group": "team",
+    "title": "Conocé a Lumi",
+    "keywords": "lumi avatar anime personaje guia virtual inteligencia artificial",
+    "text": "¡Soy Lumi! Mi avatar es un personaje original de estilo anime creado para EduTrack. Te acompaño con una guía sobre las pantallas, el equipo y algunos temas de la historia del colegio. La búsqueda funciona en tu navegador; Otra explicación con IA reformula únicamente el tema público elegido. No veo tus datos escolares ni navego en tiempo real. Si algo no está verificado, te lo digo. Podés seguir usando la guía aunque la IA no esté disponible."
+  },
+  "school": {
+    "group": "school",
+    "title": "Nuestro colegio",
+    "keywords": "colegio nacional mitre tucuman escuela institucion nombre",
+    "text": "El Colegio Nacional Bartolomé Mitre, también conocido como Colegio Nacional de Tucumán, está en San Miguel de Tucumán, Argentina. Es el colegio de los estudiantes que impulsan EduTrack y del que Nicolás es exalumno. En la guía podés descubrir parte de su historia, su edificio, su biblioteca y su observatorio. Las fuentes históricas de CIIDEPT acompañan cada tema; no confirman horarios, autoridades ni trámites actuales.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Historia del Colegio Nacional",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/HistoriaCN.html"
+      }
+    ]
+  },
+  "school_history": {
+    "group": "school",
+    "title": "Una historia que continúa",
+    "keywords": "historia fundacion fundado inauguro inauguracion 1864 1865",
+    "text": "El decreto de creación del Colegio Nacional de Tucumán es del 9 de diciembre de 1864. Abrió sus puertas el 1 de marzo de 1865. Según la historia publicada por CIIDEPT, su primera sede estuvo en el antiguo convento mercedario. Su edificio actual se inauguró el 8 de julio de 1914. Son momentos distintos: creación, apertura y nueva sede.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Historia y fechas de origen",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/HistoriaCN.html"
+      }
+    ]
+  },
+  "school_building": {
+    "group": "school",
+    "title": "El edificio y su patrimonio",
+    "keywords": "edificio arquitectura fachada sede direccion ubicacion munecas patrimonio 1914",
+    "text": "El edificio del Colegio Nacional Bartolomé Mitre se encuentra en Muñecas al 800, en San Miguel de Tucumán. CIIDEPT documenta su valor patrimonial y un proyecto para recuperar elementos de su fachada. Esa publicación describe una propuesta de revalorización, no el estado actual de las obras. Para visitas o acceso al edificio, consultá a la institución.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Revalorización del edificio",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/Revaloriza.html"
+      }
+    ]
+  },
+  "school_library": {
+    "group": "school",
+    "title": "La biblioteca y el archivo",
+    "keywords": "biblioteca archivo libros lectura paz",
+    "text": "La biblioteca del colegio conserva una historia ligada a libros que Marcos Paz había donado al Colegio San Miguel. CIIDEPT describe su crecimiento y su colección de obras del siglo XIX, y la vincula con las primeras bibliotecas públicas de la provincia. El archivo y esos libros ayudan a estudiar la memoria de la institución. La guía no confirma préstamos ni horarios actuales.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Biblioteca y archivo",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/BiblioyAr.html"
+      }
+    ]
+  },
+  "school_observatory": {
+    "group": "school",
+    "title": "Una ventana al cielo",
+    "keywords": "observatorio astronomia estrellas cielo telescopio eclipse 1988",
+    "text": "La historia del observatorio escolar se relaciona con el interés que despertó el eclipse solar de 1980. Según CIIDEPT, se inauguró el 12 de octubre de 1988 con un propósito educativo. Es un ejemplo de cómo la curiosidad puede convertirse en un espacio para aprender. La fuente es histórica: no permite confirmar visitas, equipos o actividades disponibles hoy.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Historia del observatorio",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/OBSERVATORIO.html"
+      }
+    ]
+  },
+  "school_current": {
+    "group": "school",
+    "title": "Horarios, inscripciones y consultas",
+    "keywords": "horario horarios inscripcion inscripciones matricula turnos turno director directora rector autoridades telefono calendario visita visitas reglamento actual actuales hoy manana",
+    "text": "No tengo verificados los horarios, las inscripciones, las autoridades ni el calendario actuales del colegio. Para esas consultas, acudí directamente a la institución por sus canales habituales. Los teléfonos, la dirección y los horarios del pie del sitio de CIIDEPT pertenecen a CIIDEPT: no deben confundirse con los del Colegio Nacional. Mi guía histórica no reemplaza una comunicación oficial del colegio.",
+    "reviewed_at": "2026-10-17",
+    "sources": [
+      {
+        "label": "CIIDEPT · Fuente histórica, no directorio escolar vigente",
+        "url": "https://ciidept.edu.ar/repositorio/ColNacional/HistoriaCN.html"
+      }
+    ]
+  }
+}

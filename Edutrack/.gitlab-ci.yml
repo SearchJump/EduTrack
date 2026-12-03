@@ -1,0 +1,12 @@
+# Standalone child configuration. Root CI is intentionally not edited.
+# Render deployments run tests through scripts/render-build.sh.
+stages: [test]
+edutrack_hosted_test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - cd Edutrack
+    - pip install uv==0.12.23
+    - uv sync --frozen
+    - uv run ruff check app tests
+    - uv run python -m pytest -q

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack V3 - Simulación Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { brand: { light: '#6366f1', dark: '#0f172a', accent: '#10b981', warn: '#f59e0b', danger: '#ef4444' } } }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        .slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden text-slate-800 font-sans relative">
+
+    <!-- 1. MÁSCARA DE LOGIN -->
+    <div id="login-screen" class="fixed inset-0 bg-slate-900 z-50 flex flex-col items-center justify-center fade-in">
+        <div class="bg-white p-10 rounded-2xl shadow-2xl max-w-md w-full slide-up text-center">
+            <i class="fa-solid fa-graduation-cap text-5xl text-brand-light mb-4"></i>
+            <h1 class="text-3xl font-black text-slate-800 mb-1">EduTrack</h1>
+            <p class="text-slate-500 mb-8 text-sm">Plataforma de IA y Gestión Educativa</p>
+            
+            <div class="text-left mb-6">
+                <label class="block text-sm font-bold text-slate-700 mb-2">Seleccione su Identidad (Simulación):</label>
+                <select id="login-role" class="w-full border-slate-300 rounded-lg p-3 border focus:ring-2 focus:ring-brand-light outline-none bg-slate-50 font-medium">
+                    <option value="coord">Coordinador / Preceptor</option>
+                    <option value="dir">Directivo / Equipo Orientación</option>
+                    <option value="teacher1">Docente: Prof. Martínez</option>
+                    <option value="student1">Alumno: Sofía Gómez</option>
+                    <option value="tutor1">Familia/Tutor (de Sofía)</option>
+                </select>
+            </div>
+            
+            <button onclick="doLogin()" class="w-full bg-brand-light hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg transition flex items-center justify-center">
+                <i class="fa-solid fa-right-to-bracket mr-2"></i> Iniciar Sesión
+            </button>
+        </div>
+        <p class="text-slate-500 mt-6 text-sm">Simulador Interactivo V3 - Ley 25.326</p>
+    </div>
+
+    <!-- 2. APP PRINCIPAL (Oculta al inicio) -->
+    <div id="app-screen" class="flex w-full h-full hidden">
+        <!-- Sidebar -->
+        <aside class="w-72 bg-brand-dark text-white flex flex-col shadow-2xl z-20 transition-all">
+            <div class="h-20 flex items-center px-6 border-b border-slate-800 bg-slate-900">
+                <i class="fa-solid fa-graduation-cap text-3xl mr-3 text-brand-light"></i> 
+                <div>
+                    <h1 class="font-bold text-xl tracking-wider">EduTrack</h1>
+                    <p class="text-xs text-slate-400" id="sidebar-role-text">Rol</p>
+                </div>
+            </div>
+            <div class="p-6 border-b border-slate-800 bg-slate-800/50 flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-full bg-brand-light flex items-center justify-center font-bold text-lg" id="user-avatar"></div>
+                <div>
+                    <p class="font-bold text-sm" id="user-name">Nombre</p>
+                    <button onclick="logout()" class="text-xs text-slate-400 hover:text-white mt-1"><i class="fa-solid fa-power-off mr-1"></i>Cerrar Sesión</button>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto" id="nav-menu"></nav>
+        </aside>
+
+        <!-- Contenido -->
+        <div class="flex-1 flex flex-col h-screen overflow-hidden relative bg-slate-50">
+            <header class="h-20 bg-white shadow-sm flex items-center justify-between px-8 z-10 border-b border-slate-200">
+                <h2 id="page-title" class="text-2xl font-bold text-slate-800 tracking-tight">Cargando...</h2>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('modal-error')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-sm font-semibold transition"><i class="fa-solid fa-bug mr-2"></i>Reportar Error</button>
+                </div>
+            </header>
+            <main id="main-content" class="flex-1 overflow-x-hidden overflow-y-auto p-8 fade-in scroll-smooth relative pb-24"></main>
+        </div>
+    </div>
+
+    <!-- 3. BOTÓN GLOBAL DE AYUDA (?) -->
+    <button onclick="openHelp()" class="fixed bottom-6 right-6 h-14 w-14 bg-brand-accent hover:bg-emerald-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl font-black z-40 transition transform hover:scale-110">
+        ?
+    </button>
+
+    <!-- 4. MODALES -->
+    
+    <!-- Modal de Ayuda (?) -->
+    <div id="modal-help" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center fade-in">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full border-t-4 border-brand-accent">
+            <h3 class="text-xl font-bold text-slate-800 mb-2"><i class="fa-solid fa-circle-question text-brand-accent mr-2"></i> Guía de la Pantalla</h3>
+            <div id="help-text" class="text-sm text-slate-600 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100 leading-relaxed">
+                <!-- Inyectado vía JS -->
+            </div>
+            <button onclick="closeModal('modal-help')" class="w-full px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-bold shadow transition">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Modal Sistema de Intervención (Votación) -->
+    <div id="modal-intervention" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center fade-in">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-lg w-full border-t-4 border-brand-warn">
+            <h3 class="text-xl font-bold text-slate-800 mb-2"><i class="fa-solid fa-gavel text-brand-warn mr-2"></i> Acción de Intervención Institucional</h3>
+            <p class="text-sm text-slate-500 mb-4">Seleccione la medida disciplinaria o pedagógica a aplicar para el alumno <span id="int-student-name" class="font-bold"></span>.</p>
+            
+            <div class="space-y-3 mb-6" id="intervention-options">
+                <!-- Opciones inyectadas vía JS (depende si es dir o preceptor) -->
+            </div>
+            
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeModal('modal-intervention')" class="px-4 py-2 text-slate-500 hover:text-slate-700 text-sm font-medium">Cancelar</button>
+                <button onclick="executeIntervention()" class="px-4 py-2 bg-brand-light hover:bg-indigo-600 text-white rounded-lg text-sm font-bold shadow">Ejecutar Acción</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Nota Docente (5 días límite) -->
+    <div id="modal-edit-note" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center fade-in">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full">
+            <h3 class="text-xl font-bold text-slate-800 mb-2"><i class="fa-solid fa-pen text-brand-light mr-2"></i> Editar / Reportar Nota</h3>
+            <p class="text-xs text-slate-500 mb-4 bg-indigo-50 p-2 rounded">Leyenda: Las notas pueden ser modificadas libremente dentro del periodo de gracia de 5 días hábiles.</p>
+            
+            <textarea id="edit-note-text" class="w-full border-slate-300 rounded-lg p-3 text-sm border focus:ring-2 focus:ring-brand-light outline-none" rows="3"></textarea>
+            
+            <div class="flex justify-end space-x-3 mt-4">
+                <button onclick="closeModal('modal-edit-note')" class="px-4 py-2 text-slate-500 hover:text-slate-700 text-sm font-medium">Cancelar</button>
+                <button onclick="saveNoteEdit()" class="px-4 py-2 bg-brand-accent hover:bg-emerald-600 text-white rounded-lg text-sm font-bold shadow">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Gmail Mock) -->
+    <div id="toast-gmail" class="fixed top-5 right-5 bg-white border-l-4 border-emerald-500 shadow-xl rounded-lg p-4 max-w-sm transform transition-all duration-300 translate-x-full z-50 flex items-start">
+        <i class="fa-solid fa-envelope text-emerald-500 text-xl mr-3 mt-0.5"></i>
+        <div>
+            <h4 class="text-sm font-bold text-slate-800">Notificación Gmail Enviada</h4>
+            <p class="text-xs text-slate-500 mt-1" id="toast-gmail-text">Mensaje enviado con éxito.</p>
+        </div>
+    </div>
+
+    <!-- 5. LÓGICA DE LA APP (MOCK DATA & JS) -->
+    <script>
+        // --- BASE DE DATOS MOCK REALISTA ---
+        const db = {
+            users: {
+                'coord': { id: 'c1', role: 'coord', name: 'Preceptor Juan', init: 'PJ' },
+                'dir': { id: 'd1', role: 'dir', name: 'Directora Ana', init: 'DA' },
+                'teacher1': { id: 't1', role: 'teacher', name: 'Prof. Carlos Martínez', init: 'CM' },
+                'student1': { id: 's1', role: 'student', name: 'Sofía Gómez', init: 'SG', tutor: 'tutor1' },
+                'tutor1': { id: 'tu1', role: 'tutor', name: 'María Gómez (Mamá)', init: 'MG', studentId: 's1', email: 'maria.gomez@gmail.com' }
+            },
+            courses: {
+                '3A': [
+                    { id: 's1', name: "Sofía Gómez", avg: 5.2, att: 78, missingTP: 4, risk: "Alto", mood: "📉", actas: ["Falta de respeto a celador (12/03)"], notes: [{id: 1, text: "No trajo cartulina", daysAgo: 2, author: "Prof. Martínez"}, {id: 2, text: "Se copió en examen", daysAgo: 10, author: "Prof. Silva"}] },
+                    { id: 's3', name: "Lucas Rojas", avg: 6.8, att: 85, missingTP: 1, risk: "Medio", mood: "⚠️", actas: [], notes: [{id: 3, text: "Llegó tarde", daysAgo: 4, author: "Prof. Martínez"}] }
+                ],
+                '3B': [
+                    { id: 's2', name: "Mateo Silva", avg: 9.1, att: 98, missingTP: 0, risk: "Bajo", mood: "🏆", actas: [], notes: [] },
+                    { id: 's4', name: "Valentina Paz", avg: 8.5, att: 90, missingTP: 0, risk: "Bajo", mood: "📈", actas: [], notes: [] }
+                ]
+            }
+        };
+
+        let currentUser = null;
+        let currentView = '';
+        let selectedStudentContext = null;
+        let chartInstance = null;
+
+        // --- FUNCIONES CORE ---
+        function doLogin() {
+            const roleKey = document.getElementById('login-role').value;
+            currentUser = db.users[roleKey];
+            
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            
+            document.getElementById('user-name').innerText = currentUser.name;
+            document.getElementById('user-avatar').innerText = currentUser.init;
+            
+            const roles = { 'coord': 'Preceptor', 'dir': 'Directivo', 'teacher': 'Docente', 'student': 'Alumno', 'tutor': 'Familia' };
+            document.getElementById('sidebar-role-text').innerText = roles[currentUser.role];
+
+            buildSidebar();
+            
+            // Routing inicial
+            if (['coord', 'dir'].includes(currentUser.role)) navigateTo('dashboard_ai');
+            else if (currentUser.role === 'teacher') navigateTo('teacher_mystudents');
+            else if (currentUser.role === 'student' || currentUser.role === 'tutor') navigateTo('profile', currentUser.role === 'student' ? currentUser.id : currentUser.studentId);
+        }
+
+        function logout() {
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            currentUser = null;
+            if(chartInstance) chartInstance.destroy();
+        }
+
+        function buildSidebar() {
+            const menu = document.getElementById('nav-menu');
+            let html = '';
+            const btn = (view, icon, text, param='') => `<button onclick="navigateTo('${view}', '${param}')" class="w-full text-left px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition flex items-center font-medium text-sm mt-1 nav-btn" data-view="${view}"><i class="${icon} w-6 text-slate-400"></i> ${text}</button>`;
+
+            if (['coord', 'dir'].includes(currentUser.role)) {
+                html += btn('dashboard_ai', 'fa-solid fa-robot', 'Alertas IA');
+                html += btn('all_students', 'fa-solid fa-users', 'Alumnos (Ver Todo)');
+                html += btn('sociology', 'fa-solid fa-map-location-dot', 'Sociología / Territorio');
+            }
+            if (currentUser.role === 'teacher') {
+                html += btn('teacher_mystudents', 'fa-solid fa-users-viewfinder', 'Mis Cursos');
+                html += btn('teacher_eval', 'fa-solid fa-star-half-stroke', 'Mi Evaluación');
+            }
+            if (currentUser.role === 'student') {
+                html += btn('profile', 'fa-solid fa-user-graduate', 'Mi Perfil', currentUser.id);
+                html += btn('student_eval_form', 'fa-solid fa-comment-dots', 'Evaluar Docentes');
+            }
+            if (currentUser.role === 'tutor') {
+                html += btn('profile', 'fa-solid fa-child', 'Perfil de mi Hijo', currentUser.studentId);
+            }
+            menu.innerHTML = html;
+        }
+
+        function navigateTo(view, param = null) {
+            currentView = view;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('bg-slate-800', 'text-white'));
+            const activeBtn = document.querySelector(`.nav-btn[data-view="${view}"]`);
+            if(activeBtn) activeBtn.classList.add('bg-slate-800', 'text-white');
+
+            const main = document.getElementById('main-content');
+            main.innerHTML = '<div class="flex items-center justify-center h-full"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-light"></div></div>';
+            
+            setTimeout(() => {
+                if (view === 'dashboard_ai') renderDashboardAI();
+                else if (view === 'all_students') renderAllStudentsAI();
+                else if (view === 'teacher_mystudents') renderTeacherCourses();
+                else if (view === 'profile') renderStudentProfile(param);
+                else if (view === 'teacher_eval') renderTeacherEval();
+                else if (view === 'student_eval_form') renderStudentEval();
+                else if (view === 'sociology') renderSociology();
+            }, 100); // Simulando red
+        }
+
+        // --- SISTEMA DE AYUDA GLOBAL (?) ---
+        function openHelp() {
+            const helpTexts = {
+                'dashboard_ai': '<b>Dashboard IA:</b> Aquí ves un resumen rápido de los alumnos en riesgo. La Inteligencia Artificial analiza notas y faltas para generar alertas.',
+                'all_students': '<b>Alumnos (Ver Todo):</b> Lista completa dividida por cursos. <br>- El N° en rojo indica Trabajos Prácticos sin entregar.<br>- El botón <b>+</b> despliega actas disciplinarias y notas privadas.',
+                'profile': '<b>Perfil del Alumno:</b> Muestra el gráfico evolutivo. Si eres preceptor o directivo, verás el botón amarillo <b>"Intervenir"</b> para aplicar acciones disciplinarias.',
+                'teacher_mystudents': '<b>Mis Cursos:</b> Como docente, solo ves tus alumnos. Puedes editar las notas que dejaste si no pasaron 5 días (verás el lápiz). Pasados 5 días, verás un candado 🔒.',
+                'teacher_eval': '<b>Mi Evaluación:</b> Muestra tu puntuación de "Manejo de Aula" basada en encuestas anónimas de tus alumnos. Si tu puntaje baja, consulta la Guía de Mejora.',
+                'student_eval_form': '<b>Evaluar Docente:</b> Formulario 100% anónimo para calificar cómo el profesor da sus clases.',
+                'sociology': '<b>Sociología:</b> Muestra mapas de calor y cruce de datos entre faltas y distancia geográfica a la escuela.'
+            };
+            document.getElementById('help-text').innerHTML = helpTexts[currentView] || 'Navegue por el menú izquierdo para explorar la plataforma EduTrack.';
+            openModal('modal-help');
+        }
+
+        // --- VISTAS DE RENDERIZADO ---
+
+        function renderDashboardAI() {
+            document.getElementById('page-title').innerText = "Alertas Tempranas (IA)";
+            document.getElementById('main-content').innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                    <div class="p-5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-brand-warn mr-2"></i> Riesgo Alto Detectado</h3>
+                        <button onclick="navigateTo('all_students')" class="px-4 py-2 bg-brand-light text-white text-xs font-bold rounded shadow hover:bg-indigo-600">Ver Todos los Alumnos</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-4 bg-red-50 p-4 rounded-lg border border-red-100 mb-4">
+                            <div class="h-12 w-12 rounded-full bg-red-200 flex items-center justify-center text-red-600 text-xl font-bold">SG</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-red-900 text-lg">Sofía Gómez (3° A) 📉</h4>
+                                <p class="text-sm text-red-700">Probabilidad de deserción 68%. Múltiples ausencias y 4 TP sin presentar.</p>
+                            </div>
+                            <button onclick="navigateTo('profile', 's1')" class="px-4 py-2 bg-white text-red-700 border border-red-200 text-xs font-bold rounded shadow-sm hover:bg-red-100">Analizar Perfil</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllStudentsAI() {
+            document.getElementById('page-title').innerText = "Todos los Alumnos (Vista Institucional)";
+            let html = `<div class="space-y-8">`;
+            
+            for (const [courseName, students] of Object.entries(db.courses)) {
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 bg-indigo-900 text-white font-bold text-lg flex items-center">
+                            <i class="fa-solid fa-chalkboard mr-2"></i> Curso: ${courseName}
+                        </div>
+                        <ul class="divide-y divide-slate-100">
+                `;
+                
+                students.forEach(s => {
+                    const riskColors = { 'Alto': 'bg-red-100 text-red-700', 'Medio': 'bg-yellow-100 text-yellow-700', 'Bajo': 'bg-green-100 text-green-700' };
+                    html += `
+                        <li class="p-4 hover:bg-slate-50 transition">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <!-- Botón "+" Desplegable -->
+                                    <button onclick="toggleHistory('${s.id}')" class="h-8 w-8 bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-full font-bold flex items-center justify-center transition focus:outline-none">
+                                        <i class="fa-solid fa-plus" id="icon-${s.id}"></i>
+                                    </button>
+                                    
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 text-lg">${s.name} ${s.mood}</h4>
+                                        <div class="flex space-x-2 mt-1">
+                                            <span class="text-xs px-2 py-1 rounded font-bold ${riskColors[s.risk]}">Riesgo ${s.risk}</span>
+                                            ${s.missingTP > 0 ? `<span class="text-xs px-2 py-1 rounded bg-slate-200 text-slate-700 font-bold border border-slate-300"><i class="fa-solid fa-file-excel text-red-500 mr-1"></i> ${s.missingTP} TPs sin entregar</span>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-slate-500">Promedio: <span class="${s.avg < 6 ? 'text-red-500' : 'text-green-500'}">${s.avg}</span></p>
+                                    <button onclick="navigateTo('profile', '${s.id}')" class="text-brand-light text-sm font-bold mt-1 hover:underline">Ver Perfil Completo</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Historial Oculto (Actas y Notas) -->
+                            <div id="history-${s.id}" class="hidden mt-4 pl-12 pr-4 py-4 bg-slate-100 rounded-lg border-l-4 border-slate-300">
+                                <h5 class="text-xs font-bold text-slate-500 uppercase mb-2"><i class="fa-solid fa-gavel mr-1"></i> Actas Disciplinarias</h5>
+                                ${s.actas.length > 0 ? `<ul class="list-disc pl-5 text-sm text-red-700 mb-4">${s.actas.map(a => `<li>${a}</li>`).join('')}</ul>` : `<p class="text-sm text-slate-500 italic mb-4">Sin actas registradas.</p>`}
+                                
+                                <h5 class="text-xs font-bold text-slate-500 uppercase mb-2"><i class="fa-solid fa-clipboard mr-1"></i> Notas de Profesores</h5>
+                                ${s.notes.length > 0 ? `<ul class="list-disc pl-5 text-sm text-slate-700">${s.notes.map(n => `<li>"${n.text}" - <span class="text-xs text-slate-500">${n.author} (Hace ${n.daysAgo} días)</span></li>`).join('')}</ul>` : `<p class="text-sm text-slate-500 italic">Sin observaciones.</p>`}
+                            </div>
+                        </li>
+                    `;
+                });
+                html += `</ul></div>`;
+            }
+            html += `</div>`;
+            document.getElementById('main-content').innerHTML = html;
+        }
+
+        function toggleHistory(studentId) {
+            const div = document.getElementById(`history-${studentId}`);
+            const icon = document.getElementById(`icon-${studentId}`);
+            if(div.classList.contains('hidden')) {
+                div.classList.remove('hidden');
+                icon.classList.remove('fa-plus'); icon.classList.add('fa-minus');
+            } else {
+                div.classList.add('hidden');
+                icon.classList.remove('fa-minus'); icon.classList.add('fa-plus');
+            }
+        }
+
+        function renderStudentProfile(studentId) {
+            // Buscar estudiante en todos los cursos
+            let student = null;
+            for(let c in db.courses) {
+                let found = db.courses[c].find(s => s.id === studentId);
+                if(found) student = found;
+            }
+            selectedStudentContext = student;
+
+            document.getElementById('page-title').innerText = currentUser.role === 'student' ? "Mi Perfil" : `Perfil Académico: ${student.name}`;
+            
+            const isAuthorizedForIntervention = ['coord', 'dir'].includes(currentUser.role);
+
+            let html = `
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="h-20 w-20 bg-white border border-slate-200 rounded-2xl shadow-sm flex items-center justify-center text-3xl font-black text-brand-light">
+                            ${student.name.charAt(0)}
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-black text-slate-800">${student.name} ${student.mood}</h2>
+                            <p class="text-slate-500 font-medium">Asistencia: ${student.att}% | ${student.missingTP} TPs pendientes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        ${isAuthorizedForIntervention ? `
+                            <button onclick="openInterventionMenu()" class="px-5 py-2.5 bg-brand-warn hover:bg-yellow-500 text-white rounded-lg text-sm font-bold shadow-lg flex items-center transition">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i> Acción de Intervención
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+                    <h3 class="font-bold text-slate-800 mb-4 border-b pb-2"><i class="fa-solid fa-chart-line text-brand-accent mr-2"></i> Evolución Académica</h3>
+                    <div class="h-64 relative w-full">
+                        <canvas id="chart-evolution"></canvas>
+                    </div>
+                </div>
+            `;
+            document.getElementById('main-content').innerHTML = html;
+
+            // Renderizar Gráfico
+            setTimeout(() => {
+                if(chartInstance) chartInstance.destroy();
+                const ctx = document.getElementById('chart-evolution').getContext('2d');
+                const dataNotas = student.avg > 7 ? [8, 8.5, 9, 8.5, student.avg] : [7, 6.5, 6, 5.5, student.avg];
+                chartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Marzo', 'Abril', 'Mayo', 'Junio', 'Actual'],
+                        datasets: [{
+                            label: 'Promedio Mensual', data: dataNotas,
+                            borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 3, fill: true, tension: 0.4
+                        }]
+                    },
+                    options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 10 } } }
+                });
+            }, 100);
+        }
+
+        function openInterventionMenu() {
+            document.getElementById('int-student-name').innerText = selectedStudentContext.name;
+            
+            let html = `
+                <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                    <input type="radio" name="int_action" value="1" class="text-brand-light focus:ring-brand-light w-4 h-4">
+                    <span class="text-sm font-medium text-slate-800"><i class="fa-solid fa-phone text-blue-500 mr-2"></i> 1) Avisar a tutores (Llamada automática)</span>
+                </label>
+                <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-slate-50 cursor-pointer mt-2">
+                    <input type="radio" name="int_action" value="2" class="text-brand-light focus:ring-brand-light w-4 h-4">
+                    <span class="text-sm font-medium text-slate-800"><i class="fa-solid fa-handshake text-emerald-500 mr-2"></i> 2) Organizar reunión con padres</span>
+                </label>
+                <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-slate-50 cursor-pointer mt-2">
+                    <input type="radio" name="int_action" value="3" class="text-brand-light focus:ring-brand-light w-4 h-4">
+                    <span class="text-sm font-medium text-slate-800"><i class="fa-solid fa-file-signature text-brand-warn mr-2"></i> 3) Emitir Llamado de Atención formal</span>
+                </label>
+            `;
+            
+            if (currentUser.role === 'coord') { // Solo Preceptor
+                html += `
+                <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-slate-50 cursor-pointer mt-2 bg-indigo-50 border-indigo-200">
+                    <input type="radio" name="int_action" value="4" class="text-brand-light focus:ring-brand-light w-4 h-4">
+                    <span class="text-sm font-bold text-indigo-800"><i class="fa-solid fa-comments text-indigo-500 mr-2"></i> 4) Solicitar hablar a solas con el alumno</span>
+                </label>`;
+            }
+
+            document.getElementById('intervention-options').innerHTML = html;
+            openModal('modal-intervention');
+        }
+
+        function executeIntervention() {
+            const selected = document.querySelector('input[name="int_action"]:checked');
+            if(!selected) return alert("Seleccione una opción.");
+            
+            closeModal('modal-intervention');
+            
+            // Simular envío de Gmail
+            const tutorEmail = db.users[db.users['student1'].tutor].email;
+            document.getElementById('toast-gmail-text').innerText = `Enviado a: ${tutorEmail}`;
+            
+            const toast = document.getElementById('toast-gmail');
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => { toast.classList.add('translate-x-full'); }, 4000);
+        }
+
+        function renderTeacherCourses() {
+            document.getElementById('page-title').innerText = "Mis Cursos (Gestión de Notas)";
+            
+            // Simular que el profe solo tiene 3A
+            const students = db.courses['3A'];
+            let html = `<div class="grid gap-6">`;
+            
+            students.forEach(s => {
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex items-start justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">${s.name}</h3>
+                            <p class="text-sm text-slate-500 mb-3">Notas dejadas por usted:</p>
+                            <div class="space-y-2">
+                                ${s.notes.filter(n => n.author === currentUser.name).map(n => `
+                                    <div class="flex items-center justify-between bg-slate-50 p-2 rounded border border-slate-100 text-sm w-96">
+                                        <span class="text-slate-700">"${n.text}"</span>
+                                        ${n.daysAgo <= 5 
+                                            ? `<button onclick="editNote('${n.id}', '${n.text}')" class="text-brand-light hover:text-indigo-800 font-bold px-2 py-1 bg-indigo-50 rounded"><i class="fa-solid fa-pen mr-1"></i>Editar</button>` 
+                                            : `<span class="text-slate-400 text-xs font-bold px-2" title="Bloqueado: +5 días"><i class="fa-solid fa-lock mr-1"></i>Bloqueado</span>`}
+                                    </div>
+                                `).join('') || '<p class="text-xs text-slate-400 italic">No ha dejado notas.</p>'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById('main-content').innerHTML = html;
+        }
+
+        function editNote(id, text) {
+            document.getElementById('edit-note-text').value = text;
+            openModal('modal-edit-note');
+        }
+        function saveNoteEdit() {
+            closeModal('modal-edit-note');
+            alert("Nota actualizada correctamente en el sistema.");
+        }
+
+        function renderTeacherEval() {
+            document.getElementById('page-title').innerText = "Mi Índice de Desempeño";
+            document.getElementById('main-content').innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center max-w-lg mx-auto mt-10">
+                    <h3 class="text-slate-500 font-bold uppercase tracking-wider text-sm mb-4">Manejo de Aula</h3>
+                    <div class="text-6xl font-black text-brand-light mb-2">4.2 <span class="text-2xl text-slate-400">/ 5.0</span></div>
+                    <p class="text-sm text-slate-600 mb-6">Basado en encuestas anónimas estudiantiles.</p>
+                    <div class="bg-slate-50 p-4 rounded text-left border">
+                        <h4 class="font-bold text-xs text-slate-500 uppercase mb-2">Último Comentario Anónimo:</h4>
+                        <p class="text-sm text-slate-700 italic">"Las clases son buenas pero a veces explica muy rápido."</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudentEval() {
+            document.getElementById('page-title').innerText = "Evaluar Docentes (Anónimo)";
+            document.getElementById('main-content').innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 max-w-xl mx-auto mt-10">
+                    <p class="text-sm text-slate-500 mb-6 bg-indigo-50 p-3 rounded">Esta encuesta es 100% anónima protegida por criptografía. Su profesor no sabrá quién la envió.</p>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Seleccione Docente:</label>
+                    <select class="w-full border-slate-300 rounded p-3 text-sm border mb-6 bg-slate-50"><option>Prof. Carlos Martínez</option></select>
+                    
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Puntuación (1 a 5):</label>
+                    <div class="flex space-x-3 mb-6">
+                        ${[1,2,3,4,5].map(n => `<div class="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center font-bold text-slate-400 hover:bg-brand-light hover:text-white cursor-pointer transition">${n}</div>`).join('')}
+                    </div>
+                    
+                    <button onclick="alert('Enviado anónimamente.'); navigateTo('profile', currentUser.id)" class="w-full bg-brand-light text-white font-bold py-3 rounded-lg shadow">Enviar Evaluación</button>
+                </div>
+            `;
+        }
+
+        function renderSociology() {
+            document.getElementById('page-title').innerText = "Módulo Sociológico";
+            document.getElementById('main-content').innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center max-w-2xl mx-auto mt-10">
+                    <i class="fa-solid fa-map-location-dot text-6xl text-brand-light mb-4"></i>
+                    <h3 class="font-bold text-2xl text-slate-800 mb-2">Cruce de Datos Territoriales</h3>
+                    <p class="text-slate-600 mb-6">Simulación de mapa térmico. Según la Ley 25.326, los datos finos de domicilio están ofuscados. Solo se muestra la correlación de asistencia por zonas geográficas macro.</p>
+                    <div class="h-48 w-full bg-slate-100 rounded-lg border border-slate-200 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-blue-100 opacity-50 mix-blend-multiply"></div>
+                        <div class="absolute top-1/4 left-1/4 w-12 h-12 bg-red-500 rounded-full blur-xl opacity-60"></div>
+                        <span class="z-10 font-bold text-slate-500">ZONA SUR: Alta Inasistencia</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- UTILIDADES ---
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        // --- INICIO ---
+        window.onload = () => { /* Inicia en el Login Screen */ };
+    </script>
+</body>
+</html>

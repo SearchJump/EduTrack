@@ -1,0 +1,37 @@
+# Blueprint path: Edutrack/render.yaml. One Free service; no paid add-ons.
+services:
+  - type: web
+    name: edutrack-test
+    runtime: python
+    plan: free
+    region: virginia
+    rootDir: Edutrack
+    buildCommand: bash scripts/render-build.sh
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - Edutrack/**
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: APP_ENV
+        value: hosted
+      - key: DATABASE_URL
+        sync: false
+      - key: BOOTSTRAP_USER
+        value: coordinacion
+      - key: BOOTSTRAP_PASSWORD
+        generateValue: true
+      - key: AI_ENABLED
+        value: "false"
+      - key: GROQ_ZDR_CONFIRMED
+        value: "false"
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: AI_DAILY_LIMIT
+        value: "20"
+# Optional secrets added in Render later: GROQ_API_KEY, SUPABASE_URL + SUPABASE_SECRET_KEY.
+# Without the Storage pair originals persist privately in PostgreSQL (50 MB application cap).
+# APP_ORIGIN automatically uses RENDER_EXTERNAL_URL; set it for a different HTTPS origin.

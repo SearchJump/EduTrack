@@ -1,0 +1,87 @@
+name: edutrack-local
+x-app: &app
+  build: ./backend
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://edutrack:${POSTGRES_PASSWORD:?Run scripts/setup.sh}@db:5432/edutrack
+    APP_ENV: local
+    SYNTHETIC_DATA: "true"
+    DEV_CLOCK: ${DEV_CLOCK:-}
+    ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-http://localhost:8080}
+    SMTP_HOST: mailpit
+    SMTP_PORT: 1025
+  networks: [private]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+services:
+  db:
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_USER: edutrack
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.sh}
+      POSTGRES_DB: edutrack
+      TZ: UTC
+    volumes: [db-data:/var/lib/postgresql]
+    networks: [private]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U edutrack -d edutrack"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    security_opt: [no-new-privileges:true]
+  migrate:
+    <<: *app
+    environment:
+      <<: *env
+      SEED_PASSWORD: ${SEED_PASSWORD:?Run scripts/setup.sh}
+    command: [sh, -c, "alembic upgrade head && python -m app.seed"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+  api:
+    <<: *app
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    <<: *app
+    command: [python, -m, app.worker]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      mailpit: {condition: service_started}
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [private]
+    depends_on:
+      api: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+  mailpit:
+    image: axllent/mailpit:v1.31.3
+    user: "10001:10001"
+    environment:
+      MP_SMTP_BIND_ADDR: 0.0.0.0:1025
+      MP_UI_BIND_ADDR: 0.0.0.0:8025
+      MP_DATABASE: /tmp/mailpit.db
+      MP_MAX_MESSAGES: 1000
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [private]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks:
+  private: {internal: true}
+volumes:
+  db-data:

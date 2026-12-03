@@ -1,0 +1,13 @@
+.env
+.venv/
+.local/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.tsbuildinfo
+backups/
+*.dump
+test-results/
+playwright-report/

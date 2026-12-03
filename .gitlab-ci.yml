@@ -1,0 +1,27 @@
+variables:
+  HUGO_ENV: production
+  GIT_SUBMODULE_STRATEGY: recursive
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+
+publish_pages:
+  image: alpine:3.22
+  stage: deploy
+  dependencies: [site_preview]
+  script:
+    - test -s edutrack/.local/pages/index.html
+    - test -s edutrack/.local/pages/Edutrack/index.html
+    - sh Edutrack/scripts/publish-portal.sh edutrack/.local/pages/Edutrack
+  pages:
+    publish: edutrack/.local/pages
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Feature/MR pipelines produce a review artifact; only main publishes it.
+include:
+  - local: edutrack/infra/gitlab-ci.yml

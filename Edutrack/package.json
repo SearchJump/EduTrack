@@ -1,0 +1,15 @@
+{
+  "name": "edutrack-verification",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:postgres": "node scripts/check-postgres.mjs",
+    "test:browser": "node scripts/check-ui.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@electric-sql/pglite-socket": "0.2.11",
+    "playwright": "1.62.1"
+  }
+}

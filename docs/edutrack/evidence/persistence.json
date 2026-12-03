@@ -1,0 +1,6 @@
+{
+  "api_process_restart": true,
+  "pglite_database_process_restart": true,
+  "native_postgres_restart": false,
+  "authenticated_session_survived_api_restart": true
+}

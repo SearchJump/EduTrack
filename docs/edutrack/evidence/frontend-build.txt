@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> edutrack-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 1892 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.42 kB │ gzip:  0.29 kB
+dist/assets/noto-emoji-1-400-normal-CZSVBhxc.woff2    4.66 kB
+dist/assets/noto-emoji-10-400-normal-BhVYCZlW.woff    4.92 kB
+dist/assets/noto-emoji-0-400-normal-Cm6SX98Y.woff2    5.18 kB
+dist/assets/noto-emoji-1-400-normal-Bs-x68q7.woff     5.56 kB
+dist/assets/noto-emoji-0-400-normal-BlFPfSUk.woff     7.46 kB
+dist/assets/noto-emoji-2-400-normal-DsyeskL9.woff2   33.85 kB
+dist/assets/noto-emoji-2-400-normal-B12C0GXM.woff    46.85 kB
+dist/assets/noto-emoji-4-400-normal-D1YLMdXR.woff2   48.26 kB
+dist/assets/noto-emoji-5-400-normal-ikj0hddf.woff2   51.15 kB
+dist/assets/noto-emoji-6-400-normal-DC-aesWy.woff2   52.94 kB
+dist/assets/noto-emoji-4-400-normal-BGxUnRbG.woff    58.18 kB
+dist/assets/noto-emoji-5-400-normal-DN7Pebax.woff    60.39 kB
+dist/assets/noto-emoji-6-400-normal-CeyveSgH.woff    61.90 kB
+dist/assets/noto-emoji-8-400-normal-CSW1I2kC.woff2   64.13 kB
+dist/assets/noto-emoji-9-400-normal-DUPZFmkX.woff2   69.66 kB
+dist/assets/noto-emoji-3-400-normal-D42Gzc-g.woff2   80.07 kB
+dist/assets/noto-emoji-8-400-normal-CZIe6dJm.woff    80.89 kB
+dist/assets/noto-emoji-9-400-normal-DBnf_prF.woff    87.62 kB
+dist/assets/noto-emoji-3-400-normal-DqoSr0eA.woff    97.25 kB
+dist/assets/noto-emoji-7-400-normal-C2tMAGS-.woff2  112.08 kB
+dist/assets/noto-emoji-7-400-normal-Bu41goeL.woff   125.13 kB
+dist/assets/index-Brf4Ve2W.css                       28.19 kB │ gzip: 11.34 kB
+dist/assets/index-BxYz1KKq.js                       306.92 kB │ gzip: 92.29 kB
+
+✓ built in 767ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> edutrack-frontend@0.1.0 build:demo
+> tsc --noEmit && vite build --mode demo --outDir dist-demo
+
+vite v8.3.1 building client environment for demo...
+transforming...
+✓ 1894 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-demo/index.html                                       0.42 kB │ gzip:  0.29 kB
+dist-demo/assets/noto-emoji-1-400-normal-CZSVBhxc.woff2    4.66 kB
+dist-demo/assets/noto-emoji-10-400-normal-BhVYCZlW.woff    4.92 kB
+dist-demo/assets/noto-emoji-0-400-normal-Cm6SX98Y.woff2    5.18 kB
+dist-demo/assets/noto-emoji-1-400-normal-Bs-x68q7.woff     5.56 kB
+dist-demo/assets/noto-emoji-0-400-normal-BlFPfSUk.woff     7.46 kB
+dist-demo/assets/noto-emoji-2-400-normal-DsyeskL9.woff2   33.85 kB
+dist-demo/assets/noto-emoji-2-400-normal-B12C0GXM.woff    46.85 kB
+dist-demo/assets/noto-emoji-4-400-normal-D1YLMdXR.woff2   48.26 kB
+dist-demo/assets/noto-emoji-5-400-normal-ikj0hddf.woff2   51.15 kB
+dist-demo/assets/noto-emoji-6-400-normal-DC-aesWy.woff2   52.94 kB
+dist-demo/assets/noto-emoji-4-400-normal-BGxUnRbG.woff    58.18 kB
+dist-demo/assets/noto-emoji-5-400-normal-DN7Pebax.woff    60.39 kB
+dist-demo/assets/noto-emoji-6-400-normal-CeyveSgH.woff    61.90 kB
+dist-demo/assets/noto-emoji-8-400-normal-CSW1I2kC.woff2   64.13 kB
+dist-demo/assets/noto-emoji-9-400-normal-DUPZFmkX.woff2   69.66 kB
+dist-demo/assets/noto-emoji-3-400-normal-D42Gzc-g.woff2   80.07 kB
+dist-demo/assets/noto-emoji-8-400-normal-CZIe6dJm.woff    80.89 kB
+dist-demo/assets/noto-emoji-9-400-normal-DBnf_prF.woff    87.62 kB
+dist-demo/assets/noto-emoji-3-400-normal-DqoSr0eA.woff    97.25 kB
+dist-demo/assets/noto-emoji-7-400-normal-C2tMAGS-.woff2  112.08 kB
+dist-demo/assets/noto-emoji-7-400-normal-Bu41goeL.woff   125.13 kB
+dist-demo/assets/index-Brf4Ve2W.css                       28.19 kB │ gzip: 11.34 kB
+dist-demo/assets/demo-7nnDe1Cx.js                        141.25 kB │ gzip: 12.16 kB
+dist-demo/assets/index-dzqDeg6K.js                       294.46 kB │ gzip: 89.97 kB
+
+✓ built in 779ms

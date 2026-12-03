@@ -1,0 +1,107 @@
+edutrack_frontend:
+  image: node:24
+  stage: build
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+  script:
+    - cd edutrack/frontend
+    - npm ci
+    - npm test
+    - npm run build
+    - npm run build:demo
+    - npm audit --audit-level=moderate
+  artifacts:
+    paths: [edutrack/frontend/dist, edutrack/frontend/dist-demo]
+
+site_preview:
+  image: hugomods/hugo:exts
+  stage: test
+  needs: [edutrack_frontend]
+  script:
+    - sh edutrack/scripts/stage-pages.sh --skip-build
+  artifacts:
+    name: edutrack-site-$CI_COMMIT_SHORT_SHA
+    paths: [edutrack/.local/pages]
+    expire_in: 1 week
+
+edutrack_api:
+  image: python:3.12-slim-bookworm
+  stage: test
+  needs: []
+  services:
+    - name: postgres:18.1-alpine
+      alias: db
+    - name: axllent/mailpit:v1.31.3
+      alias: mailpit
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+    POSTGRES_USER: edutrack
+    POSTGRES_PASSWORD: ci-disposable-only
+    POSTGRES_DB: edutrack
+    DATABASE_URL: postgresql+psycopg://edutrack:ci-disposable-only@db:5432/edutrack
+    APP_ENV: test
+    DEV_CLOCK: "2026-09-29T11:00:00-03:00"
+    SEED_PASSWORD: SyntheticTest!2026
+    SMTP_TEST_HOST: mailpit
+    MAILPIT_API: http://mailpit:8025
+  script:
+    - cd edutrack/backend
+    - pip install --no-cache-dir uv==0.12.20
+    - uv sync --frozen
+    - uv run ruff check --config pyproject.toml app migrations ../tests ../scripts
+    - uv run pytest -q --junitxml=../../docs/edutrack/evidence/pytest-native.xml
+    - uv export --frozen --no-dev --no-hashes > /tmp/edutrack-requirements.txt
+    - uv run pip-audit --disable-pip --no-deps -r /tmp/edutrack-requirements.txt
+  artifacts:
+    when: always
+    paths: [docs/edutrack/evidence/pytest-native.xml]
+    reports:
+      junit: docs/edutrack/evidence/pytest-native.xml
+
+edutrack_browser:
+  image: mcr.microsoft.com/playwright:v1.63.0-noble
+  stage: test
+  needs: [site_preview]
+  services:
+    - name: postgres:18.1-alpine
+      alias: db
+    - name: axllent/mailpit:v1.31.3
+      alias: mailpit
+  variables:
+    POSTGRES_USER: edutrack
+    POSTGRES_PASSWORD: ci-disposable-only
+    POSTGRES_DB: edutrack
+    DATABASE_URL: postgresql+psycopg://edutrack:ci-disposable-only@db:5432/edutrack
+    APP_ENV: test
+    SMTP_HOST: mailpit
+    MAILPIT_API: http://mailpit:8025
+    DEV_CLOCK: "2026-09-29T11:00:00-03:00"
+    SEED_PASSWORD: SyntheticTest!2026
+    ALLOWED_ORIGIN: http://localhost:8080
+    PYTHONPATH: $CI_PROJECT_DIR/edutrack/backend
+    GIT_SUBMODULE_STRATEGY: none
+    EDUTRACK_PREVIEW_DIR: $CI_PROJECT_DIR/edutrack/.local/pages
+  script:
+    - cd edutrack/frontend
+    - npm ci
+    - node ../scripts/check-demo.mjs
+    - cd ../backend
+    - apt-get update -qq && apt-get install -y --no-install-recommends python3-venv
+    - python3 -m venv .venv
+    - .venv/bin/pip install uv==0.12.20
+    - .venv/bin/uv sync --frozen
+    - .venv/bin/python ../scripts/run-e2e.py
+  artifacts:
+    when: always
+    paths: [docs/edutrack/evidence, edutrack/frontend/test-results]
+
+# Optional runner gate: must be enabled and pass before calling the native pilot verified.
+edutrack_native_gate:
+  stage: test
+  tags: [edutrack-local-docker]
+  script:
+    - bash edutrack/scripts/native-check.sh
+  when: manual
+  allow_failure: false
+  rules:
+    - if: '$EDUTRACK_NATIVE_GATE == "1"'

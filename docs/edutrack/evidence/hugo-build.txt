@@ -1,0 +1,16 @@
+WARN  Skip unknown config key "params.author"
+Start building sites … 
+hugo v0.154.5-a6f99cca223a29cad1d4cdaa6a1a90508ac1da71 linux/amd64 BuildDate=2026-01-11T20:53:23Z VendorInfo=gohugoio
+
+
+                  │ EN  
+──────────────────┼─────
+ Pages            │ 101 
+ Paginator pages  │   0 
+ Non-page files   │   0 
+ Static files     │  10 
+ Processed images │   4 
+ Aliases          │  40 
+ Cleaned          │   0 
+
+Total in 508 ms

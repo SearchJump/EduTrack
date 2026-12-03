@@ -1,0 +1,12 @@
+import { PGlite } from '@electric-sql/pglite';
+import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const cwd=fileURLToPath(new URL('..',import.meta.url));
+const db=await PGlite.create();
+await db.exec('CREATE ROLE anon; CREATE ROLE authenticated;');
+const server=new PGLiteSocketServer({db,host:'127.0.0.1',port:5544,maxConnections:10});
+await server.start();
+const child=spawn('.venv/bin/python',['-m','pytest','-q','--tb=short'],{cwd,stdio:'inherit',env:{...process.env,EDUTRACK_TEST_DB:'postgresql://postgres@127.0.0.1:5544/edutrack_test_disposable'}});
+const code=await new Promise(resolve=>child.on('exit',resolve));
+await server.stop();await db.close();process.exit(code);

@@ -1,0 +1,11 @@
+EduTrack
+Copyright 2026 Nicolás Medina and the EduTrack contributors.
+
+Software development and architecture: Nicolás Medina.
+Conceptual and creative contributors: Alison Cardozo, Daniel Medina,
+Rocío Monteros, Iara Toledo, Joan Toledo, and Amy Zapata Aguilar.
+
+EduTrack's original software is licensed under the Apache License, Version 2.0.
+Third-party components retain their respective copyright notices and licenses,
+including the notices preserved in Edutrack/portal/vendor-licenses/,
+edutrack/frontend/vendor-licenses/, and edutrack/backend/vendor/.

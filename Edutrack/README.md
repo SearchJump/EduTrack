@@ -1,6 +1,6 @@
-# EduTrack · prueba privada en la nube
+# EduTrack · revisión privada de planillas escolares
 
-Una prueba funcional para transformar planillas escolares en registros revisados, comparaciones por materia e informes. Toda la implementación nueva está dentro de **`Edutrack/`**. La aplicación está publicada en **https://edutrack-test.onrender.com/Edutrack/**.
+La aplicación piloto transforma planillas escolares en registros revisados y permite comparar resultados por materia y generar informes. Toda la implementación nueva está dentro de **`Edutrack/`**. La aplicación está publicada en **https://edutrack-test.onrender.com/Edutrack/**.
 
 **Estado al 16/10/2026:** Render Free y Supabase Free están conectados. El acceso, la revisión y los informes se verificaron mediante la API alojada. Los 29 originales autorizados están cargados como borradores privados; todavía no hay notas reales aprobadas. Groq sigue apagado y puede configurarse como siguiente paso. Abrir [la guía para empezar](docs/EMPEZAR.md).
 

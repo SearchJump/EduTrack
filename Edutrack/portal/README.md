@@ -1,4 +1,4 @@
-# EduTrack: demostración para explorar juntos
+# EduTrack · portal de gestión escolar
 
 Ideas de **Alison Cardozo, Daniel Medina, Rocío Monteros, Iara Toledo, Joan Toledo y Amy Zapata**, estudiantes del **Colegio Nacional Bartolomé Mitre**.
 
@@ -7,7 +7,7 @@ Diseño de IA, diseño y revisión de seguridad, comportamiento de IA, diseño w
 [Conocé al equipo](https://ryuusei-56b292.gitlab.io/Edutrack/equipo/).
 [LinkedIn](https://www.linkedin.com/in/nmedina777/) · nikcyberintel@gmail.com
 
-Esta demo es una maqueta funcional con datos **simulados**. Se puede probar desde
+El portal permite registrar asistencia, revisar planillas y gestionar correcciones con datos **simulados**. Se puede probar desde
 el teléfono, sin instalar nada ni escribir una contraseña. No representa a
 estudiantes reales ni implica una aprobación institucional del colegio.
 
